@@ -1,1 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIDA CAR — Location de Voitures Casablanca</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red: #D52B2B; --red-dark: #A81E1E; --red-light: #FF4444;
+  --red-soft: rgba(213,43,43,0.07);
+  --black: #111111; --black2: #1E1E1E;
+  --white: #FFFFFF; --off-white: #F8F8F8; --light-grey: #EFEFEF;
+  --grey: #888888; --text: #1A1A1A; --text-soft: #555555;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--white); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
 
+/* TOPBAR */
+.topbar { background: var(--black); padding: 9px 60px; display: flex; align-items: center; justify-content: space-between; }
+.topbar-left { display: flex; gap: 28px; }
+.topbar-item { display: flex; align-items: center; gap: 7px; font-size: 0.71rem; color: #999; }
+.topbar-item i { color: var(--red); font-size: 0.65rem; }
+.topbar-right { display: flex; gap: 10px; }
+.t-soc { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: center; color: #666; font-size: 0.62rem; text-decoration: none; transition: all .2s; }
+.t-soc:hover { border-color: var(--red); color: var(--red); }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 200; background: var(--white); border-bottom: 2px solid var(--light-grey); display: flex; align-items: center; justify-content: space-between; padding: 0 60px; height: 72px; box-shadow: 0 2px 16px rgba(0,0,0,0.05); }
+.nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: .12em; color: var(--black); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-logo-box { background: var(--red); width: 38px; height: 38px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.nav-logo-box i { color: #fff; font-size: .95rem; }
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 4px; list-style: none; align-items: center; }
+.nav-links a { font-size: .76rem; font-weight: 500; letter-spacing: .05em; color: var(--text-soft); text-decoration: none; padding: 8px 14px; border-radius: 6px; transition: all .2s; display: flex; align-items: center; gap: 7px; }
+.nav-links a i { font-size: .68rem; color: var(--red); }
+.nav-links a:hover { color: var(--red); background: var(--red-soft); }
+.nav-cta { background: var(--red); color: #fff !important; padding: 10px 24px; border-radius: 6px; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: all .2s; }
+.nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(213,43,43,.3); }
+
+/* HERO */
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; background: var(--black); overflow: hidden; }
+.hero-left { padding: 80px 60px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.hero-left::after { content: ''; position: absolute; right: 0; top: 10%; bottom: 10%; width: 1px; background: linear-gradient(to bottom, transparent, rgba(213,43,43,.35), transparent); }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(213,43,43,.12); border: 1px solid rgba(213,43,43,.25); color: #ff9090; font-size: .66rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; padding: 7px 16px; border-radius: 100px; width: fit-content; margin-bottom: 26px; animation: fadeUp .6s .1s both; }
+.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4.5rem, 7.5vw, 8.5rem); line-height: .9; letter-spacing: .02em; color: #fff; animation: fadeUp .6s .25s both; }
+.hero-title .red { color: var(--red); }
+.hero-title .script { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; font-size: .75em; }
+.hero-desc { margin-top: 22px; font-size: .91rem; color: #999; line-height: 1.85; max-width: 420px; font-weight: 300; animation: fadeUp .6s .38s both; }
+.hero-actions { margin-top: 36px; display: flex; gap: 12px; animation: fadeUp .6s .5s both; }
+.btn-red { background: var(--red); color: #fff; padding: 14px 30px; font-size: .77rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px; transition: all .2s; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+.btn-red:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(213,43,43,.35); }
+.btn-ghost-w { border: 1px solid rgba(255,255,255,.15); color: #ccc; padding: 14px 26px; font-size: .77rem; font-weight: 500; letter-spacing: .08em; text-decoration: none; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px; transition: all .2s; }
+.btn-ghost-w:hover { border-color: var(--red); color: #fff; }
+.hero-trust { margin-top: 46px; display: flex; gap: 22px; animation: fadeUp .6s .65s both; }
+.trust-item { display: flex; align-items: center; gap: 10px; }
+.trust-ico { width: 36px; height: 36px; border-radius: 8px; background: rgba(213,43,43,.1); border: 1px solid rgba(213,43,43,.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.trust-ico i { color: var(--red); font-size: .82rem; }
+.trust-txt { font-size: .72rem; color: #888; line-height: 1.4; }
+.trust-txt strong { display: block; color: #ccc; font-weight: 600; font-size: .76rem; }
+.hero-right { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hero-rbg { position: absolute; inset: 0; background: linear-gradient(140deg, #160303 0%, #1f0606 50%, #120202 100%); }
+.hero-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(213,43,43,.06) 1px, transparent 1px); background-size: 28px 28px; }
+.hero-ring { position: absolute; width: 480px; height: 480px; border-radius: 50%; border: 1px solid rgba(213,43,43,.07); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.hero-ring2 { position: absolute; width: 320px; height: 320px; border-radius: 50%; border: 1px solid rgba(213,43,43,.1); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.hero-car-wrap { position: relative; z-index: 2; width: 92%; padding-bottom: 100px; animation: slideLeft 1s .3s cubic-bezier(.16,1,.3,1) both; filter: drop-shadow(0 20px 60px rgba(213,43,43,.2)); }
+.hero-statbar { position: absolute; bottom: 0; left: 0; right: 0; z-index: 3; background: rgba(0,0,0,.82); backdrop-filter: blur(16px); border-top: 2px solid var(--red); display: grid; grid-template-columns: repeat(3,1fr); animation: fadeUp .6s .9s both; }
+.hstat { padding: 16px 12px; text-align: center; border-right: 1px solid rgba(255,255,255,.06); }
+.hstat:last-child { border-right: none; }
+.hstat-n { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--red); letter-spacing: .05em; }
+.hstat-l { font-size: .6rem; color: #555; letter-spacing: .16em; text-transform: uppercase; margin-top: 2px; }
+
+/* BOOKING */
+.booking-wrap { background: var(--off-white); padding: 0 60px; }
+.booking-bar { background: var(--white); border: 1px solid #e2e2e2; border-top: 3px solid var(--red); display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; box-shadow: 0 10px 40px rgba(0,0,0,.08); transform: translateY(-34px); }
+.bf { padding: 20px 26px; border-right: 1px solid var(--light-grey); }
+.bf:last-child { border-right: none; }
+.bf label { display: flex; align-items: center; gap: 7px; font-size: .61rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+.bf select, .bf input { background: none; border: none; color: var(--text); font-family: 'Inter', sans-serif; font-size: .88rem; width: 100%; outline: none; font-weight: 500; }
+.bf select option { background: #fff; }
+.b-go { background: var(--red); border: none; color: #fff; padding: 0 36px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; transition: background .2s; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.b-go:hover { background: var(--red-dark); }
+#price-res { display: none; grid-column: 1/-1; background: var(--red-soft); border-top: 1px solid rgba(213,43,43,.12); padding: 13px 26px; font-size: .83rem; color: var(--red); font-weight: 600; align-items: center; gap: 9px; }
+
+/* SECTION LABELS */
+.stag { display: inline-flex; align-items: center; gap: 8px; font-size: .64rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--red); margin-bottom: 13px; }
+.stag i { font-size: .62rem; }
+.stag::after { content: ''; display: block; width: 28px; height: 2px; background: var(--red); }
+h2.st { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 4vw, 4rem); letter-spacing: .03em; line-height: 1; color: var(--black); }
+h2.st .red { color: var(--red); }
+h2.st .italic { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
+h2.st.light { color: #fff; }
+
+/* FLEET */
+.fleet-sec { padding: 90px 60px; background: var(--white); }
+.fleet-hd { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 50px; }
+.see-all { display: flex; align-items: center; gap: 8px; color: var(--red); font-size: .76rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid rgba(213,43,43,.3); padding-bottom: 2px; transition: gap .2s; }
+.see-all:hover { gap: 14px; }
+.ftabs { display: flex; gap: 4px; margin-bottom: 38px; }
+.ftab { background: none; border: 1px solid var(--light-grey); padding: 8px 18px; font-size: .71rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--grey); cursor: pointer; border-radius: 6px; font-family: 'Inter', sans-serif; transition: all .2s; display: flex; align-items: center; gap: 6px; }
+.ftab i { font-size: .67rem; }
+.ftab.active, .ftab:hover { background: var(--red); color: #fff; border-color: var(--red); }
+.fleet-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.ccard { background: var(--white); border: 1px solid #e8e8e8; border-radius: 10px; overflow: hidden; transition: all .3s cubic-bezier(.16,1,.3,1); }
+.ccard:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.09); border-color: var(--red); }
+.ccard:hover .cimg-inner { transform: scale(1.04); }
+.cimg-wrap { height: 196px; background: var(--off-white); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; border-bottom: 1px solid #f0f0f0; }
+.cimg-inner { transition: transform .5s cubic-bezier(.16,1,.3,1); display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.cicon { font-size: 5rem; color: rgba(213,43,43,.11); }
+.ctag { position: absolute; top: 13px; left: 13px; background: var(--red); color: #fff; font-size: .59rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; display: flex; align-items: center; gap: 5px; }
+.ctag.dark { background: var(--black); }
+.cinfo { padding: 20px 20px 17px; }
+.ccat { font-size: .62rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+.cname { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: .04em; color: var(--black); margin-bottom: 12px; }
+.cspecs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.cpill { display: inline-flex; align-items: center; gap: 5px; background: var(--off-white); border: 1px solid var(--light-grey); border-radius: 100px; padding: 4px 10px; font-size: .67rem; color: var(--text-soft); font-weight: 500; }
+.cpill i { color: var(--red); font-size: .6rem; }
+.cfoot { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #f0f0f0; }
+.cprice { line-height: 1; }
+.cprice-n { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--red); letter-spacing: .04em; }
+.cprice-u { font-size: .67rem; color: var(--grey); margin-left: 2px; }
+.cbtn { background: var(--black); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; gap: 6px; transition: all .2s; }
+.cbtn:hover { background: var(--red); transform: translateY(-1px); }
+.ccard.feat { grid-column: span 2; }
+.ccard.feat .cimg-wrap { height: 256px; }
+.ccard.feat .cname { font-size: 1.9rem; }
+
+/* WHY */
+.why-sec { padding: 90px 60px; background: var(--off-white); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.feats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px; }
+.fcard { background: var(--white); border: 1px solid #e6e6e6; border-radius: 10px; padding: 24px 20px; transition: all .3s; }
+.fcard:hover { border-color: var(--red); box-shadow: 0 8px 28px rgba(213,43,43,.07); transform: translateY(-3px); }
+.ficon { width: 42px; height: 42px; background: var(--red-soft); border: 1px solid rgba(213,43,43,.14); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 13px; }
+.ficon i { color: var(--red); font-size: .95rem; }
+.ftitle { font-size: .86rem; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+.fdesc { font-size: .77rem; color: var(--text-soft); line-height: 1.65; }
+.why-vis { position: relative; }
+.why-card { background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.09); border: 1px solid #e8e8e8; }
+.why-top { background: linear-gradient(135deg, #fff0f0, #fff8f8); height: 300px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #f5e5e5; position: relative; overflow: hidden; }
+.why-top::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(213,43,43,.07) 0%, transparent 60%); }
+.why-top i { font-size: 8rem; color: rgba(213,43,43,.1); position: relative; z-index: 1; }
+.why-bot { padding: 20px 22px; display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.wmini { text-align: center; }
+.wmini-n { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; color: var(--red); letter-spacing: .04em; }
+.wmini-l { font-size: .61rem; color: var(--grey); letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; }
+.why-badge { position: absolute; bottom: -12px; right: -12px; background: var(--red); color: #fff; width: 86px; height: 86px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(213,43,43,.4); }
+.why-badge span:first-child { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; line-height: 1; }
+.why-badge span:last-child { font-size: .54rem; letter-spacing: .1em; text-transform: uppercase; }
+
+/* PROCESS */
+.proc-sec { padding: 90px 60px; background: var(--black); }
+.proc-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; margin-top: 56px; }
+.pstep { background: #181818; padding: 38px 28px; position: relative; transition: background .3s; }
+.pstep:hover { background: #1e1e1e; }
+.pstep:hover .picon { background: var(--red); border-color: var(--red); }
+.pstep:hover .picon i { color: #fff; }
+.pnum { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: rgba(213,43,43,.05); line-height: 1; position: absolute; top: 14px; right: 18px; pointer-events: none; }
+.picon { width: 50px; height: 50px; border-radius: 12px; background: rgba(213,43,43,.1); border: 1px solid rgba(213,43,43,.2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; transition: all .3s; }
+.picon i { color: var(--red); font-size: 1.05rem; transition: color .3s; }
+.ptitle { font-size: .92rem; font-weight: 700; color: #fff; margin-bottom: 9px; }
+.pdesc { font-size: .77rem; color: #555; line-height: 1.65; }
+.parrow { position: absolute; right: -12px; top: 50%; transform: translateY(-50%); z-index: 2; width: 24px; height: 24px; background: var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: .62rem; }
+.pstep:last-child .parrow { display: none; }
+
+/* 4X4 */
+.suv-sec { padding: 90px 60px; background: var(--white); }
+.suv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 52px; }
+.suv-card { border-radius: 12px; overflow: hidden; position: relative; height: 310px; cursor: pointer; background: linear-gradient(135deg,#1a0202,#2a0505); transition: transform .3s; }
+.suv-card:hover { transform: scale(1.01); }
+.suv-card:hover .suv-bg { transform: scale(1.05); opacity: .15; }
+.suv-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 9rem; opacity: .08; color: var(--red); transition: all .6s cubic-bezier(.16,1,.3,1); }
+.suv-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.25) 50%, transparent 100%); }
+.suv-info { position: absolute; bottom: 26px; left: 26px; right: 26px; z-index: 2; }
+.suv-cat { font-size: .61rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--red); margin-bottom: 7px; display: flex; align-items: center; gap: 5px; }
+.suv-name { font-family: 'Bebas Neue', sans-serif; font-size: 2.1rem; letter-spacing: .04em; color: #fff; margin-bottom: 12px; }
+.suv-row { display: flex; align-items: center; justify-content: space-between; }
+.suv-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--red); letter-spacing: .04em; }
+.suv-btn { background: var(--red); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; gap: 6px; transition: background .2s; }
+.suv-btn:hover { background: var(--red-dark); }
+
+/* TESTIMONIALS */
+.testi-sec { padding: 90px 60px; background: var(--off-white); }
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 52px; }
+.tcard { background: var(--white); border: 1px solid #e8e8e8; border-radius: 12px; padding: 32px 28px; transition: all .3s; }
+.tcard:hover { border-color: var(--red); box-shadow: 0 12px 38px rgba(213,43,43,.07); transform: translateY(-4px); }
+.ttop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.tstars { display: flex; gap: 3px; }
+.tstars i { color: var(--red); font-size: .78rem; }
+.tq { color: rgba(213,43,43,.13); font-size: 1.9rem; }
+.ttext { font-size: .86rem; color: var(--text-soft); line-height: 1.75; font-style: italic; margin-bottom: 22px; font-family: 'Playfair Display', serif; }
+.tauthor { display: flex; align-items: center; gap: 12px; }
+.tav { width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .82rem; flex-shrink: 0; }
+.tanm { font-size: .82rem; font-weight: 700; color: var(--black); }
+.tarl { font-size: .69rem; color: var(--grey); margin-top: 2px; }
+
+/* ZONES */
+.zones-sec { padding: 90px 60px; background: var(--white); }
+.zones-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 52px; }
+.zcard { border: 1px solid #e8e8e8; border-radius: 12px; padding: 26px 20px; text-align: center; transition: all .3s; cursor: pointer; }
+.zcard:hover { border-color: var(--red); background: var(--red-soft); transform: translateY(-4px); box-shadow: 0 10px 28px rgba(213,43,43,.09); }
+.zicon { width: 54px; height: 54px; border-radius: 13px; background: var(--off-white); border: 1px solid var(--light-grey); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; transition: all .3s; }
+.zcard:hover .zicon { background: var(--red); border-color: var(--red); }
+.zicon i { font-size: 1.25rem; color: var(--red); transition: color .3s; }
+.zcard:hover .zicon i { color: #fff; }
+.zname { font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; letter-spacing: .06em; color: var(--black); margin-bottom: 5px; }
+.zinfo { font-size: .7rem; color: var(--grey); }
+
+/* CTA BAND */
+.cta-band { background: var(--red); padding: 58px 60px; display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+.cta-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 4vw, 3.3rem); color: #fff; letter-spacing: .03em; line-height: 1; }
+.cta-title span { opacity: .65; }
+.cta-sub { font-size: .87rem; color: rgba(255,255,255,.72); margin-top: 10px; }
+.cta-acts { display: flex; gap: 12px; flex-shrink: 0; }
+.btn-white { background: #fff; color: var(--red); padding: 14px 30px; border-radius: 6px; font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all .2s; }
+.btn-white:hover { background: var(--off-white); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+.btn-out-w { border: 2px solid rgba(255,255,255,.38); color: #fff; padding: 14px 26px; border-radius: 6px; font-size: .76rem; font-weight: 600; letter-spacing: .08em; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all .2s; }
+.btn-out-w:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+
+/* CONTACT */
+.contact-sec { padding: 90px 60px; background: var(--black); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 52px; align-items: start; }
+.citems { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+.citem { display: flex; align-items: flex-start; gap: 15px; padding: 20px; background: #181818; border: 1px solid #242424; border-radius: 10px; transition: border-color .2s; }
+.citem:hover { border-color: rgba(213,43,43,.3); }
+.cico { width: 42px; height: 42px; background: rgba(213,43,43,.1); border: 1px solid rgba(213,43,43,.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cico i { color: var(--red); font-size: .95rem; }
+.clbl { font-size: .61rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #555; margin-bottom: 4px; }
+.cval { font-size: .9rem; color: #ccc; font-weight: 500; }
+.cform-wrap { }
+.cform { background: #181818; border: 1px solid #242424; border-radius: 12px; padding: 36px; }
+.cform-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; letter-spacing: .05em; color: #fff; margin-bottom: 24px; display: flex; align-items: center; gap: 9px; }
+.cform-title i { color: var(--red); }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fg { margin-bottom: 14px; }
+.fg label { display: block; font-size: .63rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #555; margin-bottom: 7px; }
+.fg input, .fg select, .fg textarea { width: 100%; background: #111; border: 1px solid #282828; color: #ccc; font-family: 'Inter', sans-serif; font-size: .87rem; padding: 11px 15px; border-radius: 6px; outline: none; transition: border-color .2s; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--red); }
+.fg textarea { resize: vertical; min-height: 88px; }
+.fg select option { background: #111; }
+.fsub { width: 100%; background: var(--red); color: #fff; border: none; padding: 14px; border-radius: 6px; font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background .2s; }
+.fsub:hover { background: var(--red-dark); }
+
+/* FOOTER */
+footer { background: #080808; padding: 50px 60px 26px; border-top: 1px solid #181818; }
+.ft { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 42px; }
+.flogo { font-family: 'Bebas Neue', sans-serif; font-size: 2.1rem; letter-spacing: .12em; color: #fff; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.flogo-box { background: var(--red); width: 38px; height: 38px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.flogo-box i { color: #fff; }
+.flogo span { color: var(--red); }
+.fdesc { font-size: .8rem; color: #4a4a4a; line-height: 1.72; max-width: 270px; }
+.fsocials { display: flex; gap: 9px; margin-top: 18px; }
+.fsoc { width: 32px; height: 32px; border: 1px solid #1e1e1e; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #4a4a4a; text-decoration: none; font-size: .75rem; transition: all .2s; }
+.fsoc:hover { border-color: var(--red); color: var(--red); background: rgba(213,43,43,.08); }
+.fcol h4 { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 7px; }
+.fcol h4 i { color: var(--red); font-size: .62rem; }
+.fcol ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.fcol ul a { font-size: .78rem; color: #4a4a4a; text-decoration: none; display: flex; align-items: center; gap: 7px; transition: color .2s; }
+.fcol ul a i { font-size: .6rem; color: var(--red); }
+.fcol ul a:hover { color: var(--red); }
+.fb { border-top: 1px solid #141414; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; }
+.fcopy { font-size: .7rem; color: #2e2e2e; }
+.fbadges { display: flex; gap: 9px; }
+.fbadge { display: flex; align-items: center; gap: 5px; background: #111; border: 1px solid #1c1c1c; border-radius: 100px; padding: 4px 11px; font-size: .61rem; color: #3a3a3a; }
+.fbadge i { color: var(--red); font-size: .58rem; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideLeft { from { opacity:0; transform:translateX(50px); } to { opacity:1; transform:translateX(0); } }
+.reveal { opacity:0; transform:translateY(32px); transition: opacity .7s, transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .topbar, nav { padding: 9px 20px; }
+  nav { padding: 0 20px; }
+  .topbar-left, .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 60px 20px; }
+  .booking-wrap { padding: 0 20px; }
+  .booking-bar { grid-template-columns: 1fr 1fr; }
+  .fleet-sec, .why-sec, .proc-sec, .suv-sec, .testi-sec, .zones-sec, .contact-sec { padding: 60px 20px; }
+  .fleet-grid { grid-template-columns: 1fr; }
+  .ccard.feat { grid-column: span 1; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-vis { display: none; }
+  .proc-grid { grid-template-columns: 1fr 1fr; }
+  .suv-grid, .testi-grid { grid-template-columns: 1fr; }
+  .zones-grid { grid-template-columns: 1fr 1fr; }
+  .cta-band { flex-direction: column; padding: 40px 20px; text-align: center; }
+  .contact-grid { grid-template-columns: 1fr; }
+  footer { padding: 40px 20px 20px; }
+  .ft { grid-template-columns: 1fr 1fr; }
+  .fb { flex-direction: column; gap: 14px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-item"><i class="fa-solid fa-phone"></i> +212 05 22 79 81 67</div>
+    <div class="topbar-item"><i class="fa-solid fa-mobile-screen"></i> +212 06 61 10 52 87</div>
+    <div class="topbar-item"><i class="fa-solid fa-envelope"></i> info@hidacar.com</div>
+    <div class="topbar-item"><i class="fa-solid fa-clock"></i> Disponible 24h/7j</div>
+  </div>
+  <div class="topbar-right">
+    <a href="#" class="t-soc"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" class="t-soc"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" class="t-soc"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-box"><i class="fa-solid fa-car"></i></div>
+    HIDA<span>CAR</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#fleet"><i class="fa-solid fa-car-side"></i> Nos Voitures</a></li>
+    <li><a href="#suv"><i class="fa-solid fa-truck-monster"></i> Nos 4x4</a></li>
+    <li><a href="#why"><i class="fa-solid fa-shield-halved"></i> Pourquoi Nous</a></li>
+    <li><a href="#contact"><i class="fa-solid fa-location-dot"></i> Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta"><i class="fa-solid fa-calendar-check"></i> Réserver</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><i class="fa-solid fa-star"></i> N°1 Location à Casablanca</div>
+    <h1 class="hero-title">
+      LOUEZ<br>
+      <span class="red script">avec style</span><br>
+      À CASA
+    </h1>
+    <p class="hero-desc">La liberté de parcourir le Maroc à votre rythme. Flotte entretenue, prix transparents, livraison directe à l'aéroport Mohammed V.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-red"><i class="fa-solid fa-calendar-check"></i> Réserver Maintenant</a>
+      <a href="#fleet" class="btn-ghost-w"><i class="fa-solid fa-car-side"></i> Voir la Flotte</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="trust-ico"><i class="fa-solid fa-plane-arrival"></i></div>
+        <div class="trust-txt"><strong>Livraison Aéroport</strong>Mohammed V inclus</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-ico"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="trust-txt"><strong>Tous Risques</strong>Sur chaque véhicule</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-ico"><i class="fa-solid fa-headset"></i></div>
+        <div class="trust-txt"><strong>Support 24/7</strong>Toujours disponible</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-rbg"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring2"></div>
+    <div class="hero-car-wrap">
+      <svg viewBox="0 0 800 310" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bG" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#2e2e2e"/>
+            <stop offset="50%" style="stop-color:#3c3c3c"/>
+            <stop offset="100%" style="stop-color:#1c1c1c"/>
+          </linearGradient>
+          <linearGradient id="rG" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#D52B2B"/>
+            <stop offset="100%" style="stop-color:#FF4444"/>
+          </linearGradient>
+          <filter id="glow"><feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="rgba(213,43,43,0.28)"/></filter>
+        </defs>
+        <ellipse cx="400" cy="265" rx="310" ry="16" fill="rgba(213,43,43,0.15)"/>
+        <path d="M88 212 Q86 192 106 185 L218 180 Q272 136 362 124 L498 122 Q578 122 622 156 L718 173 Q746 180 748 200 L748 220 Q680 226 108 226 Z" fill="url(#bG)" filter="url(#glow)"/>
+        <path d="M218 180 Q266 126 354 114 L496 112 Q560 112 608 146 L622 156 L498 122 L362 124 Z" fill="#2c2c2c"/>
+        <!-- red stripe -->
+        <path d="M106 207 L718 207 L722 212 L102 212 Z" fill="url(#rG)" opacity=".85"/>
+        <!-- windows -->
+        <path d="M226 178 Q265 130 350 118 L412 116 L406 176 Z" fill="rgba(120,180,220,0.12)" stroke="rgba(213,43,43,0.22)" stroke-width="1"/>
+        <path d="M416 116 L494 114 Q546 114 588 144 L578 174 L416 174 Z" fill="rgba(120,180,220,0.12)" stroke="rgba(213,43,43,0.22)" stroke-width="1"/>
+        <line x1="411" y1="116" x2="406" y2="176" stroke="rgba(213,43,43,0.4)" stroke-width="1.5"/>
+        <!-- wheels -->
+        <circle cx="146" cy="226" r="40" fill="#0e0e0e" stroke="#252525" stroke-width="2"/>
+        <circle cx="146" cy="226" r="25" fill="#181818" stroke="url(#rG)" stroke-width="1.5"/>
+        <circle cx="146" cy="226" r="7" fill="url(#rG)"/>
+        <circle cx="596" cy="226" r="40" fill="#0e0e0e" stroke="#252525" stroke-width="2"/>
+        <circle cx="596" cy="226" r="25" fill="#181818" stroke="url(#rG)" stroke-width="1.5"/>
+        <circle cx="596" cy="226" r="7" fill="url(#rG)"/>
+        <!-- headlight -->
+        <path d="M726 180 Q752 184 754 198 Q738 202 712 196 Z" fill="rgba(255,215,90,0.6)"/>
+        <!-- door handles -->
+        <rect x="278" y="192" width="26" height="5" rx="2" fill="rgba(213,43,43,0.45)"/>
+        <rect x="458" y="192" width="26" height="5" rx="2" fill="rgba(213,43,43,0.45)"/>
+        <!-- grille -->
+        <rect x="728" y="202" width="16" height="10" rx="2" fill="#1a1a1a" stroke="rgba(213,43,43,0.3)" stroke-width="1"/>
+        <!-- logo text -->
+        <text x="330" y="208" fill="rgba(255,255,255,0.05)" font-family="Arial" font-size="16" font-weight="bold" letter-spacing="5">HIDA CAR</text>
+      </svg>
+    </div>
+    <div class="hero-statbar">
+      <div class="hstat"><div class="hstat-n">12+</div><div class="hstat-l"><i class="fa-solid fa-car" style="color:var(--red);margin-right:3px;font-size:.5rem"></i>Véhicules</div></div>
+      <div class="hstat"><div class="hstat-n">10+</div><div class="hstat-l"><i class="fa-solid fa-calendar" style="color:var(--red);margin-right:3px;font-size:.5rem"></i>Ans d'Expérience</div></div>
+      <div class="hstat"><div class="hstat-n">24/7</div><div class="hstat-l"><i class="fa-solid fa-headset" style="color:var(--red);margin-right:3px;font-size:.5rem"></i>Disponible</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-wrap" id="booking">
+  <div class="booking-bar">
+    <div class="bf">
+      <label><i class="fa-solid fa-car-side"></i> Véhicule</label>
+      <select id="bk-car">
+        <option>Hyundai i10</option><option>Kia Picanto</option>
+        <option>Dacia Logan Diesel</option><option>Dacia Sandero Diesel</option>
+        <option>Dacia Logan Essence</option><option>Renault Megane</option>
+        <option>Peugeot 407</option><option>Renault Kangoo</option>
+        <option>4x4 Hyundai</option><option>4x4 Hyundai IX35</option>
+      </select>
+    </div>
+    <div class="bf">
+      <label><i class="fa-solid fa-location-dot"></i> Livraison</label>
+      <select><option>Casablanca Ville</option><option>Aéroport Mohammed V</option></select>
+    </div>
+    <div class="bf">
+      <label><i class="fa-solid fa-calendar-days"></i> Date Départ</label>
+      <input type="date" id="bk-s">
+    </div>
+    <div class="bf">
+      <label><i class="fa-solid fa-calendar-check"></i> Date Retour</label>
+      <input type="date" id="bk-e">
+    </div>
+    <button class="b-go" onclick="calcP()"><i class="fa-solid fa-calculator"></i> Calculer</button>
+    <div id="price-res"><i class="fa-solid fa-tag"></i> <span id="ptext"></span></div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section class="fleet-sec" id="fleet">
+  <div class="fleet-hd reveal">
+    <div>
+      <div class="stag"><i class="fa-solid fa-car-side"></i> Notre Flotte</div>
+      <h2 class="st">VÉHICULES POUR<br><span class="italic red">Chaque Voyage</span></h2>
+    </div>
+    <a href="#" class="see-all">Voir tout <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="ftabs reveal">
+    <button class="ftab active"><i class="fa-solid fa-border-all"></i> Tous</button>
+    <button class="ftab"><i class="fa-solid fa-leaf"></i> Économique</button>
+    <button class="ftab"><i class="fa-solid fa-star"></i> Confort</button>
+    <button class="ftab"><i class="fa-solid fa-truck-monster"></i> 4x4 / SUV</button>
+    <button class="ftab"><i class="fa-solid fa-van-shuttle"></i> Utilitaire</button>
+  </div>
+  <div class="fleet-grid">
+    <div class="ccard feat reveal">
+      <div class="cimg-wrap">
+        <div class="cimg-inner"><i class="fa-solid fa-truck-monster cicon" style="font-size:6.5rem"></i></div>
+        <div class="ctag dark"><i class="fa-solid fa-fire"></i> Populaire</div>
+      </div>
+      <div class="cinfo">
+        <div class="ccat"><i class="fa-solid fa-truck-monster"></i> SUV · Tout-Terrain</div>
+        <div class="cname">4X4 HYUNDAI IX35</div>
+        <div class="cspecs">
+          <span class="cpill"><i class="fa-solid fa-gear"></i> Automatique</span>
+          <span class="cpill"><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+          <span class="cpill"><i class="fa-solid fa-user-group"></i> 5 Places</span>
+          <span class="cpill"><i class="fa-solid fa-snowflake"></i> Climatisé</span>
+          <span class="cpill"><i class="fa-solid fa-shield-halved"></i> Assuré</span>
+        </div>
+        <div class="cfoot">
+          <div class="cprice"><span class="cprice-n">950</span><span class="cprice-u"> DH / Jour</span></div>
+          <button class="cbtn"><i class="fa-solid fa-calendar-check"></i> Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="ccard reveal">
+      <div class="cimg-wrap">
+        <div class="cimg-inner"><i class="fa-solid fa-car cicon"></i></div>
+        <div class="ctag"><i class="fa-solid fa-tag"></i> Meilleur Prix</div>
+      </div>
+      <div class="cinfo">
+        <div class="ccat"><i class="fa-solid fa-car"></i> Berline · Économique</div>
+        <div class="cname">DACIA LOGAN DIESEL</div>
+        <div class="cspecs">
+          <span class="cpill"><i class="fa-solid fa-gear"></i> Manuelle</span>
+          <span class="cpill"><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+          <span class="cpill"><i class="fa-solid fa-user-group"></i> 5 Places</span>
+        </div>
+        <div class="cfoot">
+          <div class="cprice"><span class="cprice-n">300</span><span class="cprice-u"> DH / Jour</span></div>
+          <button class="cbtn"><i class="fa-solid fa-calendar-check"></i> Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="ccard reveal">
+      <div class="cimg-wrap"><div class="cimg-inner"><i class="fa-solid fa-car-side cicon"></i></div></div>
+      <div class="cinfo">
+        <div class="ccat"><i class="fa-solid fa-star"></i> Berline · Confort</div>
+        <div class="cname">RENAULT MEGANE</div>
+        <div class="cspecs">
+          <span class="cpill"><i class="fa-solid fa-gear"></i> Automatique</span>
+          <span class="cpill"><i class="fa-solid fa-gas-pump"></i> Essence</span>
+          <span class="cpill"><i class="fa-solid fa-snowflake"></i> Clim</span>
+        </div>
+        <div class="cfoot">
+          <div class="cprice"><span class="cprice-n">600</span><span class="cprice-u"> DH / Jour</span></div>
+          <button class="cbtn"><i class="fa-solid fa-calendar-check"></i> Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="ccard reveal">
+      <div class="cimg-wrap">
+        <div class="cimg-inner"><i class="fa-solid fa-car cicon"></i></div>
+        <div class="ctag dark"><i class="fa-solid fa-crown"></i> Premium</div>
+      </div>
+      <div class="cinfo">
+        <div class="ccat"><i class="fa-solid fa-crown"></i> Berline · Premium</div>
+        <div class="cname">PEUGEOT 407</div>
+        <div class="cspecs">
+          <span class="cpill"><i class="fa-solid fa-gear"></i> Automatique</span>
+          <span class="cpill"><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+          <span class="cpill"><i class="fa-solid fa-user-group"></i> 5 Places</span>
+        </div>
+        <div class="cfoot">
+          <div class="cprice"><span class="cprice-n">800</span><span class="cprice-u"> DH / Jour</span></div>
+          <button class="cbtn"><i class="fa-solid fa-calendar-check"></i> Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="ccard reveal">
+      <div class="cimg-wrap"><div class="cimg-inner"><i class="fa-solid fa-car cicon"></i></div></div>
+      <div class="cinfo">
+        <div class="ccat"><i class="fa-solid fa-city"></i> Citadine · Budget</div>
+        <div class="cname">HYUNDAI I10</div>
+        <div class="cspecs">
+          <span class="cpill"><i class="fa-solid fa-gear"></i> Manuelle</span>
+          <span class="cpill"><i class="fa-solid fa-gas-pump"></i> Essence</span>
+          <span class="cpill"><i class="fa-solid fa-user-group"></i> 4 Places</span>
+        </div>
+        <div class="cfoot">
+          <div class="cprice"><span class="cprice-n">250</span><span class="cprice-u"> DH / Jour</span></div>
+          <button class="cbtn"><i class="fa-solid fa-calendar-check"></i> Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="ccard reveal">
+      <div class="cimg-wrap"><div class="cimg-inner"><i class="fa-solid fa-van-shuttle cicon"></i></div></div>
+      <div class="cinfo">
+        <div class="ccat"><i class="fa-solid fa-van-shuttle"></i> Utilitaire · Famille</div>
+        <div class="cname">RENAULT KANGOO</div>
+        <div class="cspecs">
+          <span class="cpill"><i class="fa-solid fa-gear"></i> Manuelle</span>
+          <span class="cpill"><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+          <span class="cpill"><i class="fa-solid fa-user-group"></i> 5 Places</span>
+        </div>
+        <div class="cfoot">
+          <div class="cprice"><span class="cprice-n">500</span><span class="cprice-u"> DH / Jour</span></div>
+          <button class="cbtn"><i class="fa-solid fa-calendar-check"></i> Réserver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-sec" id="why">
+  <div class="why-grid">
+    <div class="reveal">
+      <div class="stag"><i class="fa-solid fa-shield-halved"></i> Pourquoi Nous</div>
+      <h2 class="st">SERVICE<br><span class="italic red">Sans Compromis</span></h2>
+      <p style="margin-top:16px;color:var(--text-soft);font-size:.88rem;line-height:1.82;max-width:420px;">Depuis plus de 10 ans, Hida Car accompagne particuliers et professionnels à Casablanca avec une flotte entretenue et un service humain irréprochable.</p>
+      <div class="feats">
+        <div class="fcard reveal"><div class="ficon"><i class="fa-solid fa-plane-arrival"></i></div><div class="ftitle">Livraison Aéroport</div><div class="fdesc">Véhicule prêt à votre arrivée à l'aéroport Mohammed V.</div></div>
+        <div class="fcard reveal"><div class="ficon"><i class="fa-solid fa-wrench"></i></div><div class="ftitle">Flotte Entretenue</div><div class="fdesc">Chaque voiture révisée et inspectée avant chaque location.</div></div>
+        <div class="fcard reveal"><div class="ficon"><i class="fa-solid fa-headset"></i></div><div class="ftitle">Assistance 24/7</div><div class="fdesc">Notre équipe disponible à toute heure pour vous aider.</div></div>
+        <div class="fcard reveal"><div class="ficon"><i class="fa-solid fa-receipt"></i></div><div class="ftitle">Zéro Frais Cachés</div><div class="fdesc">Prix affiché = prix final. Transparence totale garantie.</div></div>
+      </div>
+    </div>
+    <div class="why-vis reveal">
+      <div class="why-card" style="position:relative;">
+        <div class="why-top"><i class="fa-solid fa-car-side"></i></div>
+        <div class="why-bot">
+          <div class="wmini"><div class="wmini-n">12+</div><div class="wmini-l">Véhicules</div></div>
+          <div class="wmini"><div class="wmini-n">10+</div><div class="wmini-l">Années</div></div>
+          <div class="wmini"><div class="wmini-n">500+</div><div class="wmini-l">Clients</div></div>
+        </div>
+        <div class="why-badge"><span>N°1</span><span>Casa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="proc-sec">
+  <div class="reveal" style="text-align:center;">
+    <div class="stag" style="justify-content:center;margin:0 auto 13px;"><i class="fa-solid fa-list-check"></i> Comment ça Marche</div>
+    <h2 class="st light" style="text-align:center;">RÉSERVEZ EN <span class="red">4 ÉTAPES</span></h2>
+  </div>
+  <div class="proc-grid">
+    <div class="pstep reveal"><div class="pnum">01</div><div class="picon"><i class="fa-solid fa-car-side"></i></div><div class="ptitle">Choisissez un Véhicule</div><div class="pdesc">Parcourez notre flotte et sélectionnez le véhicule adapté à vos besoins.</div><div class="parrow"><i class="fa-solid fa-chevron-right"></i></div></div>
+    <div class="pstep reveal"><div class="pnum">02</div><div class="picon"><i class="fa-solid fa-calendar-days"></i></div><div class="ptitle">Sélectionnez vos Dates</div><div class="pdesc">Choisissez vos dates de départ et retour pour votre estimation.</div><div class="parrow"><i class="fa-solid fa-chevron-right"></i></div></div>
+    <div class="pstep reveal"><div class="pnum">03</div><div class="picon"><i class="fa-solid fa-phone"></i></div><div class="ptitle">Confirmez par Téléphone</div><div class="pdesc">Notre équipe confirme votre réservation rapidement.</div><div class="parrow"><i class="fa-solid fa-chevron-right"></i></div></div>
+    <div class="pstep reveal"><div class="pnum">04</div><div class="picon"><i class="fa-solid fa-key"></i></div><div class="ptitle">Récupérez les Clés</div><div class="pdesc">Livraison à domicile ou à l'aéroport. Prenez la route !</div></div>
+  </div>
+</section>
+
+<!-- 4X4 / SUV -->
+<section class="suv-sec" id="suv">
+  <div class="reveal">
+    <div class="stag"><i class="fa-solid fa-truck-monster"></i> Gamme 4x4 & SUV</div>
+    <h2 class="st">CONQUÉREZ<br><span class="italic red">Chaque Terrain</span></h2>
+  </div>
+  <div class="suv-grid">
+    <div class="suv-card reveal">
+      <div class="suv-bg"><i class="fa-solid fa-truck-monster"></i></div>
+      <div class="suv-ov"></div>
+      <div class="suv-info">
+        <div class="suv-cat"><i class="fa-solid fa-truck-monster"></i> SUV Premium</div>
+        <div class="suv-name">4X4 HYUNDAI IX35</div>
+        <div class="suv-row">
+          <div class="suv-price">950 <span style="font-size:.9rem;opacity:.7">DH/Jour</span></div>
+          <button class="suv-btn"><i class="fa-solid fa-calendar-check"></i> Réserver</button>
+        </div>
+      </div>
+    </div>
+    <div class="suv-card reveal">
+      <div class="suv-bg"><i class="fa-solid fa-truck-monster"></i></div>
+      <div class="suv-ov"></div>
+      <div class="suv-info">
+        <div class="suv-cat"><i class="fa-solid fa-truck-monster"></i> SUV Tout-Terrain</div>
+        <div class="suv-name">4X4 HYUNDAI</div>
+        <div class="suv-row">
+          <div class="suv-price">900 <span style="font-size:.9rem;opacity:.7">DH/Jour</span></div>
+          <button class="suv-btn"><i class="fa-solid fa-calendar-check"></i> Réserver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec">
+  <div class="reveal">
+    <div class="stag"><i class="fa-solid fa-comments"></i> Témoignages</div>
+    <h2 class="st">CE QUE DISENT<br><span class="italic red">Nos Clients</span></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="tcard reveal">
+      <div class="ttop"><div class="tstars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right tq"></i></div>
+      <p class="ttext">Service impeccable, voiture livrée à l'heure à l'aéroport. Je recommande vivement Hida Car pour tout séjour à Casablanca.</p>
+      <div class="tauthor"><div class="tav">AK</div><div><div class="tanm">Ahmed Karimi</div><div class="tarl"><i class="fa-solid fa-briefcase" style="color:var(--red);font-size:.58rem;margin-right:3px"></i>Voyageur d'affaires, Rabat</div></div></div>
+    </div>
+    <div class="tcard reveal">
+      <div class="ttop"><div class="tstars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right tq"></i></div>
+      <p class="ttext">Le 4x4 était parfait pour explorer les environs. Très bon rapport qualité-prix et personnel très accueillant.</p>
+      <div class="tauthor"><div class="tav">SB</div><div><div class="tanm">Sophie Bernard</div><div class="tarl"><i class="fa-solid fa-plane" style="color:var(--red);font-size:.58rem;margin-right:3px"></i>Touriste, Paris</div></div></div>
+    </div>
+    <div class="tcard reveal">
+      <div class="ttop"><div class="tstars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right tq"></i></div>
+      <p class="ttext">Troisième fois que j'utilise Hida Car. Fiable, professionnel et tarifs compétitifs. Mon choix numéro 1 à Casa.</p>
+      <div class="tauthor"><div class="tav">YM</div><div><div class="tanm">Youssef Mansouri</div><div class="tarl"><i class="fa-solid fa-rotate" style="color:var(--red);font-size:.58rem;margin-right:3px"></i>Client fidèle, Casablanca</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONES -->
+<section class="zones-sec">
+  <div class="reveal">
+    <div class="stag"><i class="fa-solid fa-map-location-dot"></i> Zones de Service</div>
+    <h2 class="st">OÙ NOUS<br><span class="italic red">Vous Servons</span></h2>
+  </div>
+  <div class="zones-grid">
+    <div class="zcard reveal"><div class="zicon"><i class="fa-solid fa-city"></i></div><div class="zname">CASABLANCA</div><div class="zinfo">Base principale</div></div>
+    <div class="zcard reveal"><div class="zicon"><i class="fa-solid fa-plane-departure"></i></div><div class="zname">AÉROPORT</div><div class="zinfo">Mohammed V · Direct</div></div>
+    <div class="zcard reveal"><div class="zicon"><i class="fa-solid fa-mosque"></i></div><div class="zname">RABAT</div><div class="zinfo">Sur demande</div></div>
+    <div class="zcard reveal"><div class="zicon"><i class="fa-solid fa-sun"></i></div><div class="zname">MARRAKECH</div><div class="zinfo">Sur demande</div></div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div>
+    <div class="cta-title">PRÊT À PRENDRE LA ROUTE ?<br><span>Réservez votre véhicule dès aujourd'hui</span></div>
+    <div class="cta-sub"><i class="fa-solid fa-clock" style="margin-right:6px"></i>Réponse garantie en moins de 30 minutes</div>
+  </div>
+  <div class="cta-acts">
+    <a href="tel:+212661105287" class="btn-white"><i class="fa-solid fa-phone"></i> Appeler Maintenant</a>
+    <a href="https://wa.me/212661105287" class="btn-out-w"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="reveal">
+    <div class="stag" style="color:#ff7070"><i class="fa-solid fa-envelope"></i> Contactez-Nous</div>
+    <h2 class="st light">PARLONS DE<br><span class="italic red">Votre Projet</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="citems">
+        <div class="citem"><div class="cico"><i class="fa-solid fa-phone"></i></div><div><div class="clbl">Téléphone / Fax</div><div class="cval">+212 05 22 79 81 67</div></div></div>
+        <div class="citem"><div class="cico"><i class="fa-solid fa-mobile-screen"></i></div><div><div class="clbl">Mobile</div><div class="cval">+212 06 61 10 52 87</div></div></div>
+        <div class="citem"><div class="cico"><i class="fa-solid fa-envelope"></i></div><div><div class="clbl">Email</div><div class="cval">info@hidacar.com</div></div></div>
+        <div class="citem"><div class="cico"><i class="fa-solid fa-location-dot"></i></div><div><div class="clbl">Adresse</div><div class="cval">Casablanca, Maroc</div></div></div>
+        <div class="citem"><div class="cico"><i class="fa-solid fa-clock"></i></div><div><div class="clbl">Disponibilité</div><div class="cval">24h/7j — Toujours disponible</div></div></div>
+      </div>
+    </div>
+    <div class="cform-wrap reveal">
+      <div class="cform">
+        <div class="cform-title"><i class="fa-solid fa-paper-plane"></i> Demande de Devis</div>
+        <div class="frow">
+          <div class="fg"><label>Nom Complet</label><input type="text" placeholder="Votre nom"></div>
+          <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+212 6XX XXX XXX"></div>
+        </div>
+        <div class="fg">
+          <label>Véhicule Souhaité</label>
+          <select>
+            <option>Sélectionnez un véhicule...</option>
+            <option>Hyundai i10 — 250 DH/j</option>
+            <option>Dacia Logan Diesel — 300 DH/j</option>
+            <option>Renault Megane — 600 DH/j</option>
+            <option>Peugeot 407 — 800 DH/j</option>
+            <option>4x4 Hyundai — 900 DH/j</option>
+            <option>4x4 Hyundai IX35 — 950 DH/j</option>
+          </select>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Date Départ</label><input type="date"></div>
+          <div class="fg"><label>Date Retour</label><input type="date"></div>
+        </div>
+        <div class="fg"><label>Message (optionnel)</label><textarea placeholder="Questions, demandes spéciales..."></textarea></div>
+        <button class="fsub"><i class="fa-solid fa-paper-plane"></i> Envoyer la Demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="flogo"><div class="flogo-box"><i class="fa-solid fa-car"></i></div>HIDA<span>CAR</span></div>
+      <p class="fdesc">Spécialiste de la location de voitures à Casablanca depuis plus de 10 ans. Flotte entretenue, prix compétitifs, service irréprochable.</p>
+      <div class="fsocials">
+        <a href="#" class="fsoc"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="fsoc"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="fsoc"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" class="fsoc"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4><i class="fa-solid fa-car-side"></i> Nos Véhicules</h4>
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Hyundai i10</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Dacia Logan</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Renault Megane</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Peugeot 407</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i> 4x4 Hyundai</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4><i class="fa-solid fa-link"></i> Navigation</h4>
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Accueil</a></li>
+        <li><a href="#fleet"><i class="fa-solid fa-chevron-right"></i> Nos Voitures</a></li>
+        <li><a href="#suv"><i class="fa-solid fa-chevron-right"></i> Nos 4x4</a></li>
+        <li><a href="#why"><i class="fa-solid fa-chevron-right"></i> Pourquoi Nous</a></li>
+        <li><a href="#contact"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4><i class="fa-solid fa-address-book"></i> Contact</h4>
+      <ul>
+        <li><a href="tel:+212522798167"><i class="fa-solid fa-phone"></i> 05 22 79 81 67</a></li>
+        <li><a href="tel:+212661105287"><i class="fa-solid fa-mobile-screen"></i> 06 61 10 52 87</a></li>
+        <li><a href="mailto:info@hidacar.com"><i class="fa-solid fa-envelope"></i> info@hidacar.com</a></li>
+        <li><a href="#"><i class="fa-solid fa-location-dot"></i> Casablanca, Maroc</a></li>
+        <li><a href="#"><i class="fa-solid fa-clock"></i> Disponible 24/7</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <div class="fcopy">© 2013–2026 Hida Voyages · Tous droits réservés</div>
+    <div class="fbadges">
+      <div class="fbadge"><i class="fa-solid fa-shield-halved"></i> Assurance Incluse</div>
+      <div class="fbadge"><i class="fa-solid fa-star"></i> Service 5 Étoiles</div>
+      <div class="fbadge"><i class="fa-solid fa-lock"></i> Paiement Sécurisé</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.ftab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.ftab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+
+  // Price calculator
+  const P = { 'Hyundai i10':250,'Kia Picanto':250,'Dacia Logan Diesel':300,'Dacia Sandero Diesel':320,'Dacia Logan Essence':280,'Renault Megane':600,'Renault Kangoo':500,'Peugeot 407':800,'4x4 Hyundai':900,'4x4 Hyundai IX35':950 };
+  function calcP() {
+    const car = document.getElementById('bk-car').value;
+    const d1 = document.getElementById('bk-s').value;
+    const d2 = document.getElementById('bk-e').value;
+    const res = document.getElementById('price-res');
+    const txt = document.getElementById('ptext');
+    if (!d1 || !d2 || new Date(d2) <= new Date(d1)) {
+      txt.textContent = 'Veuillez sélectionner des dates valides.';
+      res.style.display = 'flex'; return;
+    }
+    const days = Math.ceil((new Date(d2) - new Date(d1)) / 86400000);
+    const total = (P[car]||300) * days;
+    txt.textContent = `${car} · ${days} jour(s) → Estimation : ${total.toLocaleString('fr-MA')} DH  —  Appelez le +212 06 61 10 52 87 pour confirmer`;
+    res.style.display = 'flex';
+  }
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
